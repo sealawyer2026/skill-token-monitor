@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "monitoring": {
+    "check_interval": 60,
+    "retention_hours": 168,
+    "enable_realtime": true
+  },
+  "dashboard": {
+    "refresh_interval": 30,
+    "default_timespan": "24h",
+    "port": 8080
+  },
+  "alerts": {
+    "channels": {
+      "console": true,
+      "file": true,
+      "webhook": false,
+      "email": false
+    },
+    "rules": [
+      {
+        "name": "hourly_limit",
+        "condition": "hourly_cost > 10",
+        "severity": "warning",
+        "cooldown": 3600
+      },
+      {
+        "name": "daily_limit",
+        "condition": "daily_cost > 100",
+        "severity": "critical",
+        "cooldown": 86400
+      },
+      {
+        "name": "spike_detection",
+        "condition": "cost_increase > 200%",
+        "severity": "warning",
+        "cooldown": 1800
+      },
+      {
+        "name": "error_rate",
+        "condition": "error_rate > 10%",
+        "severity": "critical",
+        "cooldown": 300
+      }
+    ]
+  },
+  "thresholds": {
+    "hourly_warning": 10,
+    "hourly_critical": 50,
+    "daily_warning": 100,
+    "daily_critical": 500,
+    "spike_percentage": 200
+  }
+}
